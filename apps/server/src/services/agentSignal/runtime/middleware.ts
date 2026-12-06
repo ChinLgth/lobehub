@@ -224,3 +224,8 @@ export const createAgentSignalMiddlewareInstallContext = (
     },
   };
 };
+
+export const config = {
+  runtime: 'nodejs', // 强制使用 Node.js 运行时
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+};
