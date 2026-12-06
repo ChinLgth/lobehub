@@ -1,10 +1,9 @@
 [build]
-command = "rm -rf .next node_modules/.cache && pnpm run build"
+command = "rm -rf .next node_modules/.cache && pnpm run build && rm -rf .netlify/edge-functions"
 publish = ".next"
 
 [build.environment]
 NODE_OPTIONS = "--max-old-space-size=4096"
-NETLIFY_NEXT_USE_EDGE = "0"
 
 [template.environment]
 OPENAI_API_KEY = "set your OpenAI API Key"
