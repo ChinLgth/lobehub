@@ -1,9 +1,15 @@
 [build]
-command = "rm -rf .next node_modules/.cache && pnpm run build && rm -rf .netlify/edge-functions"
+command = "rm -rf .next node_modules/.cache && pnpm run build"
 publish = ".next"
 
 [build.environment]
 NODE_OPTIONS = "--max-old-space-size=4096"
+
+[functions]
+node_bundler = "esbuild"
+# 防止 AWS SDK 被打入函数包导致冲突
+[["functions.*"]]
+external_node_modules = ["@aws-sdk/*"]
 
 [template.environment]
 OPENAI_API_KEY = "set your OpenAI API Key"
